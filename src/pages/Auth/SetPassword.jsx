@@ -32,38 +32,38 @@ export const SetPassword = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-theme-main flex items-center justify-center p-4">
       <motion.div 
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-white p-8 rounded-2xl shadow-xl w-full max-w-md"
+        className="bg-theme-sidebar p-8 rounded-2xl shadow-xl w-full max-w-md border border-theme-base"
       >
         <div className="flex flex-col items-center mb-8">
-          <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mb-4">
-            <ShieldCheck className="text-green-600" size={24} />
+          <div className="w-12 h-12 bg-green-500/10 rounded-full flex items-center justify-center mb-4">
+            <ShieldCheck className="text-green-500" size={24} />
           </div>
-          <h2 className="text-2xl font-bold text-gray-800">Setup Security</h2>
-          <p className="text-gray-500">Create a password to protect your Lumina data</p>
+          <h2 className="text-2xl font-bold text-theme-main space-y-4">Setup Security</h2>
+          <p className="text-theme-muted">Create a password to protect your Lumina data</p>
         </div>
 
         <form onSubmit={handleSetPassword} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">New Password</label>
+            <label className="block text-sm font-medium text-theme-main mb-1">New Password</label>
             <input
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-all outline-none"
+              className="w-full px-4 py-3 rounded-lg border border-theme-base bg-theme-main text-theme-main focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-all outline-none"
             />
           </div>
           
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Confirm Password</label>
+            <label className="block text-sm font-medium text-theme-main mb-1">Confirm Password</label>
             <input
               type="password"
               value={confirm}
               onChange={(e) => setConfirm(e.target.value)}
-              className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-all outline-none"
+              className="w-full px-4 py-3 rounded-lg border border-theme-base bg-theme-main text-theme-main focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-all outline-none"
             />
             {error && <p className="text-red-500 text-sm mt-2">{error}</p>}
           </div>

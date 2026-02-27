@@ -10,22 +10,29 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const file = join(app.getPath('userData'), 'db.json');
 const adapter = new JSONFile(file);
 const db = new Low(adapter, {
-  settings: { password: null },
+  settings: { 
+    password: null,
+    theme: 'default',
+    background: 'none'
+  },
   diaries: [],
   poems: [],
-  goals: { categories: [], years: {} },
+  yearProgress: { years: {} },
   prayers: []
 });
 
 async function initDB() {
   await db.read();
-  db.data ||= { 
-    settings: { password: null }, 
-    diaries: [], 
-    poems: [], 
-    goals: { categories: [], years: {} },
-    prayers: []
+  db.data ||= {};
+  db.data.settings ||= { 
+    password: null,
+    theme: 'default',
+    background: 'none'
   };
+  db.data.diaries ||= [];
+  db.data.poems ||= [];
+  db.data.yearProgress ||= { years: {} };
+  db.data.prayers ||= [];
   await db.write();
 }
 
@@ -35,6 +42,7 @@ function createWindow() {
   mainWindow = new BrowserWindow({
     width: 1200,
     height: 800,
+    icon: join(__dirname, '../public/logo.png'),
     webPreferences: {
       preload: join(__dirname, 'preload.js'),
       contextIsolation: true,

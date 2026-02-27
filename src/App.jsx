@@ -3,19 +3,20 @@ import { HashRouter, Routes, Route, Navigate } from "react-router-dom";
 import { MainLayout } from "./layouts/MainLayout";
 import { Login } from "./pages/Auth/Login";
 import { SetPassword } from "./pages/Auth/SetPassword";
-import { Dashboard } from "./pages/Dashboard";
+import { Home } from "./pages/Home";
 import { DiariesList } from "./pages/Diaries/DiariesList";
 import { PoemsList } from "./pages/Poems/PoemsList";
 import { BooksList } from "./pages/Books/BooksList";
 import { BookDetail } from "./pages/Books/BookDetail";
-import { GoalsDashboard } from "./pages/Goals/GoalsDashboard";
+import { YearProgressList } from "./pages/YearProgress/YearProgressList";
+import { YearDetail } from "./pages/YearProgress/YearDetail";
+import { MonthDetail } from "./pages/YearProgress/MonthDetail";
 import { ModulesList } from "./pages/University/ModulesList";
 import { ModuleDetail } from "./pages/University/ModuleDetail";
 import { PrayersList } from "./pages/Prayers/PrayersList";
 import { AppsOverview } from "./pages/Apps/AppsOverview";
 import { Settings } from "./pages/Settings";
 import { db } from "./lib/db";
-import { SectionGate } from "./components/SectionGate";
 
 // Protected Route Component
 const ProtectedRoute = ({ children }) => {
@@ -58,52 +59,18 @@ function App() {
               <MainLayout />
             </ProtectedRoute>
           }>
-            <Route index element={<Dashboard />} />
-            <Route path="diaries" element={
-              <SectionGate sectionKey="diaries">
-                <DiariesList />
-              </SectionGate>
-            } />
-            <Route path="poems" element={
-              <SectionGate sectionKey="poems">
-                <PoemsList />
-              </SectionGate>
-            } />
-            <Route path="books" element={
-              <SectionGate sectionKey="books">
-                <BooksList />
-              </SectionGate>
-            } />
-            <Route path="books/:id" element={
-              <SectionGate sectionKey="books">
-                <BookDetail />
-              </SectionGate>
-            } />
-            <Route path="goals" element={
-              <SectionGate sectionKey="goals">
-                <GoalsDashboard />
-              </SectionGate>
-            } />
-            <Route path="university" element={
-              <SectionGate sectionKey="university" isUniversity={true}>
-                <ModulesList />
-              </SectionGate>
-            } />
-            <Route path="university/:id" element={
-              <SectionGate sectionKey="university" isUniversity={true}>
-                <ModuleDetail />
-              </SectionGate>
-            } />
-            <Route path="prayers" element={
-              <SectionGate sectionKey="prayers">
-                <PrayersList />
-              </SectionGate>
-            } />
-            <Route path="apps" element={
-              <SectionGate sectionKey="apps">
-                <AppsOverview />
-              </SectionGate>
-            } />
+            <Route index element={<Home />} />
+            <Route path="diaries" element={<DiariesList />} />
+            <Route path="poems" element={<PoemsList />} />
+            <Route path="books" element={<BooksList />} />
+            <Route path="books/:id" element={<BookDetail />} />
+            <Route path="year-progress" element={<YearProgressList />} />
+            <Route path="year-progress/:year" element={<YearDetail />} />
+            <Route path="year-progress/:year/:monthId" element={<MonthDetail />} />
+            <Route path="university" element={<ModulesList />} />
+            <Route path="university/:id" element={<ModuleDetail />} />
+            <Route path="prayers" element={<PrayersList />} />
+            <Route path="apps" element={<AppsOverview />} />
             <Route path="settings" element={<Settings />} />
           </Route>
         </Routes>

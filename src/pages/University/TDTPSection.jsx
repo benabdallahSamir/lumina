@@ -145,7 +145,7 @@ export const TDTPSection = ({ module, type, onUpdate, isEditMode }) => {
     return (
         <div className="space-y-6">
             <div className="flex justify-between items-center">
-                <h3 className="text-xl font-bold text-gray-800 uppercase tracking-wide">{itemName}s</h3>
+                <h3 className="text-xl font-bold text-theme-main uppercase tracking-wide">{itemName}s</h3>
                 {isEditMode && (
                     <Button onClick={() => setShowModal(true)} className="flex items-center gap-2">
                         <Plus size={18} /> Add {itemName}
@@ -155,15 +155,15 @@ export const TDTPSection = ({ module, type, onUpdate, isEditMode }) => {
 
             <div className="space-y-4">
                 {items.map(item => (
-                    <div key={item.id} className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+                    <div key={item.id} className="bg-theme-sidebar rounded-xl border border-theme-base shadow-sm overflow-hidden">
                         <div 
-                            className="p-4 flex items-center justify-between cursor-pointer hover:bg-gray-50 transition-colors"
+                            className="p-4 flex items-center justify-between cursor-pointer hover:bg-theme-accent/50 transition-colors"
                             onClick={() => toggleItem(item.id)}
                         >
                              <div className="flex items-center gap-3">
-                                {expandedItems[item.id] ? <ChevronDown size={20} className="text-gray-400" /> : <ChevronRight size={20} className="text-gray-400" />}
-                                <h4 className="font-bold text-gray-800">{item.title}</h4>
-                                <span className="text-xs text-gray-400 bg-gray-100 px-2 py-1 rounded-full">
+                                {expandedItems[item.id] ? <ChevronDown size={20} className="text-theme-muted" /> : <ChevronRight size={20} className="text-theme-muted" />}
+                                <h4 className="font-bold text-theme-main">{item.title}</h4>
+                                <span className="text-xs text-theme-muted bg-theme-accent px-2 py-1 rounded-full">
                                     {(item.exercises || []).length} Exercises
                                 </span>
                             </div>
@@ -182,10 +182,10 @@ export const TDTPSection = ({ module, type, onUpdate, isEditMode }) => {
                                     exit={{ height: 0 }}
                                     className="border-t border-gray-100"
                                 >
-                                    <div className="p-4 bg-gray-50/50 space-y-4">
+                                    <div className="p-4 bg-theme-accent/30 space-y-4">
                                         <div className="space-y-3">
                                             {item.exercises?.map(ex => (
-                                                <div key={ex.id} className="bg-white rounded-lg border border-gray-200 overflow-hidden">
+                                                <div key={ex.id} className="bg-theme-sidebar rounded-lg border border-theme-base overflow-hidden">
                                                     <div className="p-3 flex items-start gap-3">
                                                         <button 
                                                             onClick={() => toggleComplete(item.id, ex.id)} 
@@ -196,7 +196,7 @@ export const TDTPSection = ({ module, type, onUpdate, isEditMode }) => {
                                                         </button>
                                                         <div className="flex-1">
                                                             <div className="cursor-pointer" onClick={() => toggleExercise(ex.id)}>
-                                                                <p className={`font-medium mb-1 ${ex.completed ? "text-gray-400 line-through" : "text-gray-800"}`}>{ex.question}</p>
+                                                                <p className={`font-medium mb-1 ${ex.completed ? "text-theme-muted line-through" : "text-theme-main"}`}>{ex.question}</p>
                                                                 <p className="text-xs text-blue-500 font-medium">
                                                                     {expandedExercises[ex.id] ? "Hide Solution" : "Show Solution"}
                                                                 </p>
@@ -208,10 +208,10 @@ export const TDTPSection = ({ module, type, onUpdate, isEditMode }) => {
                                                                         initial={{ height: 0, opacity: 0 }}
                                                                         animate={{ height: "auto", opacity: 1 }}
                                                                         exit={{ height: 0, opacity: 0 }}
-                                                                        className="mt-3 bg-gray-50 rounded-lg p-3 border border-gray-100"
+                                                                        className="mt-3 bg-theme-accent/30 rounded-lg p-3 border border-theme-base"
                                                                     >
-                                                                        <div className="flex items-center gap-2 mb-2 border-b border-gray-200 pb-2">
-                                                                            <span className="text-xs font-bold text-gray-400 uppercase">Solution Type:</span>
+                                                                        <div className="flex items-center gap-2 mb-2 border-b border-theme-base pb-2">
+                                                                            <span className="text-xs font-bold text-theme-muted uppercase">Solution Type:</span>
                                                                             <button 
                                                                                 onClick={() => updateSolution(item.id, ex.id, 'text', ex.solution?.content || "")}
                                                                                 className={`p-1 rounded ${ex.solution?.type === 'text' ? 'bg-blue-100 text-blue-600' : 'text-gray-400 hover:bg-gray-200'} ${!isEditMode && 'hidden'}`}
@@ -225,7 +225,7 @@ export const TDTPSection = ({ module, type, onUpdate, isEditMode }) => {
                                                                                 <Code size={14} />
                                                                             </button>
                                                                             {!isEditMode && (
-                                                                                <span className="text-xs font-mono text-gray-500 bg-gray-100 px-2 py-0.5 rounded">
+                                                                                <span className="text-xs font-mono text-theme-muted bg-theme-accent px-2 py-0.5 rounded">
                                                                                     {ex.solution?.type?.toUpperCase()}
                                                                                 </span>
                                                                             )}
@@ -242,7 +242,7 @@ export const TDTPSection = ({ module, type, onUpdate, isEditMode }) => {
                                                                             />
                                                                         ) : (
                                                                             <textarea 
-                                                                                className={`w-full bg-white text-gray-700 text-sm p-3 rounded-lg border border-gray-200 outline-none focus:border-blue-300 ${!isEditMode && 'bg-gray-50 cursor-default'}`}
+                                                                                className={`w-full bg-theme-sidebar text-theme-main text-sm p-3 rounded-lg border border-theme-base outline-none focus:border-theme-primary ${!isEditMode && 'bg-theme-accent/30 cursor-default'}`}
                                                                                 rows={3}
                                                                                 value={ex.solution?.content || ""}
                                                                                 onChange={(e) => updateSolution(item.id, ex.id, 'text', e.target.value)}
@@ -288,7 +288,7 @@ export const TDTPSection = ({ module, type, onUpdate, isEditMode }) => {
                             initial={{ opacity: 0, scale: 0.95 }}
                             animate={{ opacity: 1, scale: 1 }}
                             exit={{ opacity: 0, scale: 0.95 }}
-                            className="bg-white rounded-2xl w-full max-w-sm p-6 shadow-xl"
+                            className="bg-theme-sidebar rounded-2xl w-full max-w-sm p-6 shadow-xl border border-theme-base"
                         >
                             <h3 className="text-lg font-bold mb-4">New {itemName}</h3>
                             <input 

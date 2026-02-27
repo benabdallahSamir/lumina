@@ -45,34 +45,34 @@ export const Calendar = ({ selectedDate, onDateSelect, entryDates = [] }) => {
         onClick={() => onDateSelect(dateStr)}
         className={`h-12 w-12 rounded-xl flex flex-col items-center justify-center relative transition-colors ${
           isSelected 
-            ? 'bg-blue-600 text-white shadow-lg shadow-blue-200' 
-            : 'hover:bg-gray-100 text-gray-700'
-        } ${isToday && !isSelected ? 'border-2 border-blue-100' : ''}`}
+            ? 'bg-theme-primary text-white shadow-lg' 
+            : 'hover:bg-theme-accent text-theme-main'
+        } ${isToday && !isSelected ? 'border-2 border-theme-base' : ''}`}
       >
         <span className="text-sm font-semibold">{d}</span>
         {hasEntry && !isSelected && (
-          <div className="absolute bottom-1.5 w-1.5 h-1.5 bg-blue-400 rounded-full" />
+          <div className="absolute bottom-1.5 w-1.5 h-1.5 bg-theme-primary rounded-full" />
         )}
       </motion.button>
     );
   }
 
   return (
-    <div className="bg-white/80 backdrop-blur-md rounded-3xl p-6 shadow-xl border border-white/20 select-none">
+    <div className="bg-theme-sidebar/80 backdrop-blur-md rounded-3xl p-6 shadow-xl border border-white/20 select-none">
       <div className="flex items-center justify-between mb-8">
-        <h2 className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-800 to-gray-500">
+        <h2 className="text-xl font-bold text-theme-main">
           {monthNames[month]} {year}
         </h2>
         <div className="flex gap-2">
           <button 
             onClick={handlePrevMonth}
-            className="p-2 hover:bg-gray-100 rounded-xl transition-colors text-gray-600"
+            className="p-2 hover:bg-theme-accent rounded-xl transition-colors text-theme-main"
           >
             <ChevronLeft size={20} />
           </button>
           <button 
             onClick={handleNextMonth}
-            className="p-2 hover:bg-gray-100 rounded-xl transition-colors text-gray-600"
+            className="p-2 hover:bg-theme-accent rounded-xl transition-colors text-theme-main"
           >
             <ChevronRight size={20} />
           </button>

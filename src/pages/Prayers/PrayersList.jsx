@@ -77,63 +77,63 @@ export const PrayersList = () => {
     <div className="max-w-4xl mx-auto">
       <header className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">Prayer Tracker</h1>
-          <p className="text-gray-500">Keep track of your daily prayers & sunnah</p>
+          <h1 className="text-3xl font-bold text-theme-main mb-2">Prayer Tracker</h1>
+          <p className="text-theme-muted">Keep track of your daily prayers & sunnah</p>
         </div>
         
-        <div className="flex items-center space-x-4 bg-white p-2 rounded-2xl shadow-sm border border-gray-100">
-          <button onClick={() => changeDate(-1)} className="p-2 hover:bg-gray-50 rounded-xl transition-colors">
-            <ChevronLeft size={20} className="text-gray-500" />
+        <div className="flex items-center space-x-4 bg-theme-sidebar p-2 rounded-2xl shadow-sm border border-theme-base">
+          <button onClick={() => changeDate(-1)} className="p-2 hover:bg-theme-accent rounded-xl transition-colors">
+            <ChevronLeft size={20} className="text-theme-muted" />
           </button>
-          <span className="font-semibold text-gray-700 min-w-[140px] text-center">
+          <span className="font-semibold text-theme-main min-w-[140px] text-center">
             {new Date(selectedDate).toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' })}
           </span>
-          <button onClick={() => changeDate(1)} className="p-2 hover:bg-gray-50 rounded-xl transition-colors">
-            <ChevronRight size={20} className="text-gray-500" />
+          <button onClick={() => changeDate(1)} className="p-2 hover:bg-theme-accent rounded-xl transition-colors">
+            <ChevronRight size={20} className="text-theme-muted" />
           </button>
         </div>
       </header>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-        <div className="bg-white p-6 rounded-3xl shadow-sm border border-gray-100 flex items-center space-x-4">
-          <div className="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center text-blue-600">
+        <div className="bg-theme-sidebar/50 backdrop-blur-md p-6 rounded-3xl shadow-sm border border-theme-base flex items-center space-x-4">
+          <div className="w-12 h-12 bg-theme-primary/10 rounded-2xl flex items-center justify-center text-theme-primary transition-colors">
             <CheckCircle2 size={24} />
           </div>
           <div>
-            <p className="text-sm text-gray-500">الصلاة المفروضة</p>
-            <p className="text-2xl font-bold text-gray-900">{stats.obligatoryCount}/5</p>
+            <p className="text-sm text-theme-muted font-arabic">الصلاة المفروضة</p>
+            <p className="text-2xl font-bold text-theme-main">{stats.obligatoryCount}/5</p>
           </div>
         </div>
-        <div className="bg-white p-6 rounded-3xl shadow-sm border border-gray-100 flex items-center space-x-4">
-          <div className="w-12 h-12 bg-purple-100 rounded-2xl flex items-center justify-center text-purple-600">
+        <div className="bg-theme-sidebar/50 backdrop-blur-md p-6 rounded-3xl shadow-sm border border-theme-base flex items-center space-x-4">
+          <div className="w-12 h-12 bg-theme-primary/10 rounded-2xl flex items-center justify-center text-theme-primary transition-colors">
             <Calculator size={24} />
           </div>
           <div>
-            <p className="text-sm text-gray-500">سنة</p>
-            <p className="text-2xl font-bold text-gray-900">{stats.sunnahCount}/3</p>
+            <p className="text-sm text-theme-muted font-arabic">سنة</p>
+            <p className="text-2xl font-bold text-theme-main">{stats.sunnahCount}/3</p>
           </div>
         </div>
       </div>
 
-      <div className="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden">
-        <div className="p-6 border-b border-gray-50">
-          <h3 className="font-bold text-gray-800">Daily Checklist</h3>
+      <div className="bg-theme-sidebar rounded-3xl shadow-sm border border-theme-base overflow-hidden">
+        <div className="p-6 border-b border-theme-base bg-theme-sidebar">
+          <h3 className="font-bold text-theme-main">Daily Checklist</h3>
         </div>
         
-        <div className="divide-y divide-gray-50">
+        <div className="divide-y divide-theme-base">
           {PRAYERS.map((prayer) => (
             <button
               key={prayer.id}
               onClick={() => togglePrayer(prayer.id)}
-              className="w-full flex items-center justify-between p-6 hover:bg-gray-50 transition-colors group"
+              className="w-full flex items-center justify-between p-6 hover:bg-theme-accent/50 transition-colors group"
             >
               <div className="flex items-center space-x-4 text-left">
                 <div className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors ${
                   dayData[prayer.id] === true
-                    ? (prayer.type === "obligatory" ? "bg-green-100 text-green-600" : "bg-purple-100 text-purple-600")
+                    ? "bg-theme-primary/20 text-theme-primary shadow-sm"
                     : dayData[prayer.id] === false
                     ? "bg-red-100 text-red-600"
-                    : "bg-gray-50 text-gray-400"
+                    : "bg-theme-accent/50 text-theme-muted"
                 }`}>
                   {dayData[prayer.id] === true ? (
                     <CheckCircle2 size={20} />
@@ -145,14 +145,14 @@ export const PrayersList = () => {
                 </div>
                 <div>
                   <h4 className={`font-semibold transition-colors ${
-                    dayData[prayer.id] === true ? "text-gray-900" : 
+                    dayData[prayer.id] === true ? "text-theme-main" : 
                     dayData[prayer.id] === false ? "text-red-600" : 
-                    "text-gray-600"
+                    "text-theme-muted"
                   }`}>
                     {prayer.name}
                   </h4>
                   {prayer.label && (
-                    <p className="text-sm text-gray-400 font-arabic">{prayer.label}</p>
+                    <p className="text-sm text-theme-muted/70 font-arabic">{prayer.label}</p>
                   )}
                 </div>
               </div>
@@ -160,9 +160,7 @@ export const PrayersList = () => {
               <div className={`px-3 py-1 rounded-full text-xs font-bold uppercase transition-colors ${
                 dayData[prayer.id] === false 
                   ? "bg-red-50 text-red-600"
-                  : prayer.type === "obligatory" 
-                  ? "bg-blue-50 text-blue-600" 
-                  : "bg-purple-50 text-purple-600"
+                  : "bg-theme-primary/10 text-theme-primary border border-theme-primary/20"
               }`}>
                 {dayData[prayer.id] === false ? "لم أصلي" : (prayer.type === "obligatory" ? "الصلاة المفروضة" : "سنة")}
               </div>

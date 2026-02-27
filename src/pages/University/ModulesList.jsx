@@ -139,15 +139,15 @@ export const ModulesList = () => {
         <div className="pb-20">
             <header className="flex justify-between items-center mb-8">
                 <div>
-                    <h1 className="text-3xl font-bold text-gray-800 mb-2">University Modules</h1>
+                    <h1 className="text-3xl font-bold text-theme-main mb-2">University Modules</h1>
                     <div className="flex items-center gap-4">
-                        <p className="text-gray-500">Manage your studies</p>
+                        <p className="text-theme-muted">Manage your studies</p>
                         <button 
                             onClick={handleToggleMode}
                             className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold transition-all ${
                                 isEditMode 
                                 ? "bg-green-100 text-green-700 border border-green-200" 
-                                : "bg-gray-100 text-gray-600 border border-gray-200 hover:bg-gray-200"
+                                : "bg-theme-sidebar text-theme-muted border border-theme-base hover:bg-theme-accent"
                             }`}
                         >
                             {isEditMode ? "EDIT MODE ACTIVE" : "READ MODE"}
@@ -167,30 +167,30 @@ export const ModulesList = () => {
                     <Link to={`/university/${module.id}`} key={module.id} className="block group">
                         <motion.div 
                             whileHover={{ y: -4 }}
-                            className={`h-full p-6 rounded-2xl border transition-all ${module.color.replace('bg-', 'hover:bg-opacity-80 bg-opacity-40 ')} bg-white shadow-sm hover:shadow-md relative`}
+                            className={`h-full p-6 rounded-2xl border transition-all ${module.color.replace('bg-', 'hover:bg-opacity-80 bg-opacity-40 ')} bg-theme-sidebar shadow-sm hover:shadow-md relative border-theme-base`}
                         >
                             <div className="flex justify-between items-start mb-4">
                                 <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${module.color}`}>
                                     <Book size={24} />
                                 </div>
                                 {isEditMode && (
-                                    <button onClick={(e) => deleteModule(module.id, e)} className="p-2 text-gray-400 hover:text-red-500 rounded-full hover:bg-red-50 transition-colors opacity-0 group-hover:opacity-100">
+                                    <button onClick={(e) => deleteModule(module.id, e)} className="p-2 text-theme-muted hover:text-red-500 rounded-full hover:bg-red-50 transition-colors opacity-0 group-hover:opacity-100">
                                         <Trash2 size={18} />
                                     </button>
                                 )}
                             </div>
                             
-                            <h3 className="text-xl font-bold text-gray-800 mb-1">{module.name}</h3>
-                            <p className="text-sm font-medium text-gray-500 uppercase tracking-wider">{module.code}</p>
+                            <h3 className="text-xl font-bold text-theme-main mb-1">{module.name}</h3>
+                            <p className="text-sm font-medium text-theme-muted uppercase tracking-wider">{module.code}</p>
                             
                             <div className="mt-6 flex gap-2">
-                                <span className="text-xs px-2 py-1 rounded-md bg-white/50 border border-gray-100 text-gray-600">
+                                <span className="text-xs px-2 py-1 rounded-md bg-theme-main/50 border border-theme-base text-theme-main">
                                     {module.sections?.cours?.chapters?.length || 0} Chapters
                                 </span>
-                                <span className="text-xs px-2 py-1 rounded-md bg-white/50 border border-gray-100 text-gray-600">
+                                <span className="text-xs px-2 py-1 rounded-md bg-theme-main/50 border border-theme-base text-theme-main">
                                     {module.sections?.td?.series?.length || 0} TD
                                 </span>
-                                <span className="text-xs px-2 py-1 rounded-md bg-white/50 border border-gray-100 text-gray-600">
+                                <span className="text-xs px-2 py-1 rounded-md bg-theme-main/50 border border-theme-base text-theme-main">
                                     {module.sections?.tp?.labs?.length || 0} TP
                                 </span>
                             </div>
@@ -199,12 +199,12 @@ export const ModulesList = () => {
                 ))}
                 
                 {modules.length === 0 && (
-                    <div className="col-span-full text-center py-20 bg-gray-50 rounded-3xl border border-dashed border-gray-200">
-                        <div className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-sm">
-                            <Book size={32} className="text-gray-300" />
+                    <div className="col-span-full text-center py-20 bg-theme-sidebar/50 backdrop-blur-md rounded-3xl border border-dashed border-theme-base">
+                        <div className="w-16 h-16 bg-theme-sidebar rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-sm border border-theme-base">
+                            <Book size={32} className="text-theme-muted" />
                         </div>
-                        <h3 className="text-lg font-bold text-gray-700 mb-2">No modules yet</h3>
-                        <p className="text-gray-500 mb-6 font-medium">Add your university modules to start organizing your studies</p>
+                        <h3 className="text-lg font-bold text-theme-main mb-2">No modules yet</h3>
+                        <p className="text-theme-muted mb-6 font-medium">Add your university modules to start organizing your studies</p>
                         {isEditMode? (
                             <Button variant="outline" onClick={() => setShowModal(true)}>Create First Module</Button>
                         ) : (
@@ -221,37 +221,37 @@ export const ModulesList = () => {
                             initial={{ opacity: 0, scale: 0.95 }}
                             animate={{ opacity: 1, scale: 1 }}
                             exit={{ opacity: 0, scale: 0.95 }}
-                            className="bg-white rounded-2xl w-full max-w-md p-6 shadow-xl"
+                            className="bg-theme-sidebar rounded-2xl w-full max-w-md p-6 shadow-xl border border-theme-base"
                         >
-                            <h3 className="text-xl font-bold mb-6">Add New Module</h3>
+                            <h3 className="text-xl font-bold mb-6 text-theme-main">Add New Module</h3>
                             
                             <div className="space-y-4 mb-6">
                                 <div>
-                                    <label className="block text-sm font-bold text-gray-700 mb-1">Module Name</label>
+                                    <label className="block text-sm font-bold text-theme-muted mb-1">Module Name</label>
                                     <input 
-                                        className="w-full px-4 py-2 rounded-xl border border-gray-200 outline-none focus:ring-2 focus:ring-blue-500"
+                                        className="w-full bg-theme-accent/50 text-theme-main px-4 py-2 rounded-xl border border-theme-base outline-none focus:ring-2 focus:ring-theme-primary"
                                         placeholder="e.g. Algorithmic"
                                         value={newModule.name}
                                         onChange={e => setNewModule({...newModule, name: e.target.value})}
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-bold text-gray-700 mb-1">Code (Optional)</label>
+                                    <label className="block text-sm font-bold text-theme-muted mb-1">Code (Optional)</label>
                                     <input 
-                                        className="w-full px-4 py-2 rounded-xl border border-gray-200 outline-none focus:ring-2 focus:ring-blue-500"
+                                        className="w-full bg-theme-accent/50 text-theme-main px-4 py-2 rounded-xl border border-theme-base outline-none focus:ring-2 focus:ring-theme-primary"
                                         placeholder="e.g. CS101"
                                         value={newModule.code}
                                         onChange={e => setNewModule({...newModule, code: e.target.value})}
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-bold text-gray-700 mb-2">Color Theme</label>
+                                    <label className="block text-sm font-bold text-theme-muted mb-2">Color Theme</label>
                                     <div className="flex flex-wrap gap-2">
                                         {colors.map(c => (
                                             <button 
                                                 key={c}
                                                 onClick={() => setNewModule({...newModule, color: c})}
-                                                className={`w-8 h-8 rounded-full border-2 ${c} ${newModule.color === c ? 'ring-2 ring-offset-2 ring-gray-400' : ''}`}
+                                                className={`w-8 h-8 rounded-full border-2 ${c} ${newModule.color === c ? 'ring-2 ring-offset-2 ring-theme-primary' : ''}`}
                                             />
                                         ))}
                                     </div>

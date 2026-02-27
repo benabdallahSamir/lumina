@@ -74,13 +74,13 @@ export const ModuleDetail = () => {
         }
     };
 
-    if (isLoading) return <div className="p-8 text-center text-gray-500">Loading module...</div>;
+    if (isLoading) return <div className="p-8 text-center text-theme-muted">Loading module...</div>;
     if (!module) return <div className="p-8 text-center text-red-500">Module not found</div>;
 
     return (
         <div className="pb-20">
             <div className="flex justify-between items-center mb-6">
-                <button onClick={() => navigate("/university")} className="flex items-center text-gray-400 hover:text-gray-600 transition-colors font-medium">
+                <button onClick={() => navigate("/university")} className="flex items-center text-theme-muted hover:text-theme-main transition-colors font-medium">
                     <ArrowLeft size={20} className="mr-1" /> Back to Modules
                 </button>
                 
@@ -89,7 +89,7 @@ export const ModuleDetail = () => {
                     className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all shadow-sm border ${
                         isEditMode 
                         ? "bg-green-100 text-green-700 border-green-200" 
-                        : "bg-white text-gray-600 border-gray-200 hover:bg-gray-50"
+                        : "bg-theme-sidebar text-theme-muted border-theme-base hover:bg-theme-accent"
                     }`}
                 >
                     {isEditMode ? "EDIT MODE ACTIVE" : "READ MODE"}
@@ -103,12 +103,12 @@ export const ModuleDetail = () => {
                         <BookOpen size={32} />
                     </div>
                     <div>
-                        <h1 className="text-3xl font-bold text-gray-800">{module.name}</h1>
-                        <p className="text-gray-500 text-lg">{module.code}</p>
+                        <h1 className="text-3xl font-bold text-theme-main">{module.name}</h1>
+                        <p className="text-theme-muted text-lg">{module.code}</p>
                     </div>
                 </div>
 
-                <div className="flex gap-2 border-b border-gray-100">
+                <div className="flex gap-2 border-b border-theme-base">
                     <TabButton 
                         active={activeTab === "cours"} 
                         onClick={() => setActiveTab("cours")} 
@@ -143,7 +143,7 @@ const TabButton = ({ active, onClick, icon: Icon, label }) => (
     <button
         onClick={onClick}
         className={`flex items-center gap-2 px-6 py-3 font-medium transition-all relative ${
-            active ? "text-blue-600" : "text-gray-500 hover:text-gray-700 hover:bg-gray-50 rounded-t-lg"
+            active ? "text-theme-primary" : "text-theme-muted hover:text-theme-main hover:bg-theme-sidebar rounded-t-lg"
         }`}
     >
         <Icon size={18} />
@@ -151,7 +151,7 @@ const TabButton = ({ active, onClick, icon: Icon, label }) => (
         {active && (
             <motion.div 
                 layoutId="active-tab"
-                className="absolute bottom-0 left-0 w-full h-0.5 bg-blue-600"
+                className="absolute bottom-0 left-0 w-full h-0.5 bg-theme-primary"
             />
         )}
     </button>

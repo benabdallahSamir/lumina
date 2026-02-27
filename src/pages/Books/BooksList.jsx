@@ -69,8 +69,8 @@ export const BooksList = () => {
     <div>
       <header className="flex justify-between items-center mb-8">
         <div>
-          <h1 className="text-3xl font-bold text-gray-800 mb-2">My Books</h1>
-          <p className="text-gray-500">Write your masterpiece</p>
+          <h1 className="text-3xl font-bold text-theme-main mb-2">My Books</h1>
+          <p className="text-theme-muted">Write your masterpiece</p>
         </div>
         <Button onClick={() => setShowModal(true)} className="flex items-center gap-2">
           <Plus size={20} /> New Book
@@ -82,14 +82,14 @@ export const BooksList = () => {
           <Link key={book.id} to={`/books/${book.id}`} className="block">
               <motion.div 
                 whileHover={{ y: -5 }}
-                className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-all h-full flex flex-col relative group"
+                className="bg-theme-sidebar p-6 rounded-2xl shadow-sm border border-theme-base hover:shadow-md transition-all h-full flex flex-col relative group"
               >
-                 <div className="w-12 h-12 bg-indigo-100 rounded-xl flex items-center justify-center mb-4 text-indigo-600">
+                 <div className="w-12 h-12 bg-theme-primary/10 rounded-xl flex items-center justify-center mb-4 text-theme-primary">
                     <Book size={24} />
                  </div>
-                 <h3 className="text-xl font-bold text-gray-800 mb-2 line-clamp-2">{book.title}</h3>
-                 <p className="text-sm text-gray-500 mb-4">{book.chapters?.length || 0} Chapters</p>
-                 <div className="mt-auto pt-4 border-t border-gray-50 flex justify-between items-center text-xs text-gray-400">
+                 <h3 className="text-xl font-bold text-theme-main mb-2 line-clamp-2">{book.title}</h3>
+                 <p className="text-sm text-theme-muted mb-4">{book.chapters?.length || 0} Chapters</p>
+                 <div className="mt-auto pt-4 border-t border-theme-base flex justify-between items-center text-xs text-theme-muted">
                     <span>{new Date(book.createdAt).toLocaleDateString()}</span>
                     <button onClick={(e) => handleDeleteBook(e, book.id)} className="opacity-0 group-hover:opacity-100 p-2 hover:bg-red-50 text-red-500 rounded-full transition-all">
                         <Trash2 size={16} />
@@ -119,11 +119,11 @@ export const BooksList = () => {
                     initial={{ scale: 0.95 }} 
                     animate={{ scale: 1 }} 
                     exit={{ scale: 0.95 }}
-                    className="bg-white rounded-2xl w-full max-w-md p-6 shadow-xl"
+                    className="bg-theme-sidebar rounded-2xl w-full max-w-md p-6 shadow-xl border border-theme-base"
                 >
-                    <h3 className="text-xl font-bold mb-4">Start a New Book</h3>
+                    <h3 className="text-xl font-bold mb-4 text-theme-main">Start a New Book</h3>
                     <input 
-                        className="w-full border border-gray-200 rounded-lg p-3 outline-none focus:border-blue-500 mb-4"
+                        className="w-full bg-theme-accent/50 border border-theme-base rounded-lg p-3 outline-none focus:border-theme-primary mb-4 text-theme-main"
                         placeholder="Book Title"
                         value={newBookTitle}
                         onChange={e => setNewBookTitle(e.target.value)}

@@ -56,15 +56,15 @@ export const BookDetailUI = ({
   };
 
   return (
-    <div className="flex h-[calc(100vh-4rem)] -m-8 bg-white">
+    <div className="flex h-[calc(100vh-4rem)] -m-8 bg-theme-main">
       {/* Sidebar */}
-      <div className="w-72 border-r border-gray-100 bg-gray-50 flex flex-col shadow-inner">
-        <div className="p-6 border-b border-gray-200 bg-white">
-            <h2 className="font-bold text-gray-800 line-clamp-1 text-lg" title={book.title}>
+      <div className="w-72 border-r border-theme-base bg-theme-sidebar/50 flex flex-col shadow-inner">
+        <div className="p-6 border-b border-theme-base bg-theme-sidebar">
+            <h2 className="font-bold text-theme-main line-clamp-1 text-lg" title={book.title}>
                 {book.title}
             </h2>
             <div className="flex items-center justify-between mt-1">
-                <p className="text-xs text-blue-500 font-semibold tracking-wider uppercase">
+                <p className="text-xs text-theme-primary font-semibold tracking-wider uppercase">
                     {book.chapters.length} Chapters
                 </p>
                 <button 
@@ -82,15 +82,15 @@ export const BookDetailUI = ({
                 className={clsx(
                     "w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all",
                     activeSection === "intro" 
-                        ? "bg-blue-600 text-white shadow-lg shadow-blue-100" 
-                        : "text-gray-600 hover:bg-white hover:shadow-sm"
+                        ? "bg-theme-primary text-white shadow-lg" 
+                        : "text-theme-muted hover:bg-theme-sidebar hover:shadow-sm"
                 )}
             >
                 <Book size={18} />
                 Introduction
             </button>
             
-            <div className="pt-6 pb-2 px-4 text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em] flex justify-between items-center">
+            <div className="pt-6 pb-2 px-4 text-[10px] font-bold text-theme-muted uppercase tracking-[0.2em] flex justify-between items-center">
                 <span>Chapters</span>
                 {isEditMode && (
                     <button 
@@ -110,18 +110,18 @@ export const BookDetailUI = ({
                             className={clsx(
                                 "w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-left",
                                 activeSection === chapter.id 
-                                    ? "bg-blue-600 text-white shadow-lg shadow-blue-100" 
-                                    : "text-gray-600 hover:bg-white hover:shadow-sm"
+                                    ? "bg-theme-primary text-white shadow-lg" 
+                                    : "text-theme-muted hover:bg-theme-sidebar hover:shadow-sm"
                             )}
                         >
                             <span className={clsx(
                                 "font-mono text-[10px] w-5",
-                                activeSection === chapter.id ? "text-blue-200" : "text-gray-400"
+                                activeSection === chapter.id ? "text-white/70" : "text-theme-muted/50"
                             )}>{String(idx + 1).padStart(2, '0')}.</span>
                             <span className="line-clamp-1 flex-1">{chapter.title}</span>
                         </button>
                         {isEditMode && (
-                            <div className="absolute right-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 flex items-center gap-0.5 transition-all bg-white/80 backdrop-blur-sm rounded-lg p-0.5 shadow-sm">
+                            <div className="absolute right-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 flex items-center gap-0.5 transition-all bg-theme-sidebar/80 backdrop-blur-sm rounded-lg p-0.5 shadow-sm">
                                 <button 
                                     onClick={(e) => { e.stopPropagation(); onMoveChapter(chapter.id, 'up'); }}
                                     disabled={idx === 0}
@@ -138,9 +138,9 @@ export const BookDetailUI = ({
                                 >
                                     <ChevronDown size={14} />
                                 </button>
-                                <button 
+                                    <button 
                                     onClick={(e) => { e.stopPropagation(); onDeleteChapter(chapter.id); }}
-                                    className="text-gray-400 hover:text-red-500 p-1 transition-all"
+                                    className="text-theme-muted hover:text-red-500 p-1 transition-all"
                                     title="Delete Chapter"
                                 >
                                     <Trash2 size={14} />
@@ -154,23 +154,23 @@ export const BookDetailUI = ({
       </div>
 
       {/* Main Content Area */}
-      <div className="flex-1 flex flex-col h-full bg-white relative overflow-hidden">
+      <div className="flex-1 flex flex-col h-full bg-theme-main relative overflow-hidden">
         {/* Header */}
-        <div className="p-8 pb-4 border-b border-gray-50 flex justify-between items-center backdrop-blur-md bg-white/80 sticky top-0 z-10">
+        <div className="p-8 pb-4 border-b border-theme-base flex justify-between items-center backdrop-blur-md bg-theme-main/80 sticky top-0 z-10">
             <div className="flex-1 mr-4">
                 {activeSection === 'intro' ? (
-                    <h1 className="text-3xl font-bold text-gray-900 tracking-tight">Introduction</h1>
+                    <h1 className="text-3xl font-bold text-theme-main tracking-tight">Introduction</h1>
                 ) : (
                     isEditMode ? (
                         <input 
-                            className="text-3xl font-bold text-gray-900 outline-none w-full bg-transparent tracking-tight focus:placeholder:opacity-30 border-b border-transparent focus:border-blue-100"
+                            className="text-3xl font-bold text-theme-main outline-none w-full bg-transparent tracking-tight focus:placeholder:opacity-30 border-b border-theme-base focus:border-theme-primary"
                             value={titleEdit}
                             onChange={(e) => setTitleEdit(e.target.value)}
                             onBlur={handleTitleBlur}
                             placeholder="Name your chapter..."
                         />
                     ) : (
-                        <h1 className="text-3xl font-bold text-gray-900 tracking-tight">{activeChapter?.title}</h1>
+                        <h1 className="text-3xl font-bold text-theme-main tracking-tight">{activeChapter?.title}</h1>
                     )
                 )}
             </div>
@@ -211,7 +211,7 @@ export const BookDetailUI = ({
                             onChange={(e) => onContentChange(e.target.value)}
                         />
                     ) : (
-                        <p className="text-xl text-gray-700 leading-relaxed font-serif whitespace-pre-line">
+                        <p className="text-xl text-theme-main leading-relaxed font-serif whitespace-pre-line">
                             {book.introduction || "No introduction written yet."}
                         </p>
                     )
@@ -261,7 +261,7 @@ export const BookDetailUI = ({
                                                 }}
                                             />
                                         ) : (
-                                            <p className="text-xl text-gray-800 leading-relaxed font-serif whitespace-pre-line">
+                                            <p className="text-xl text-theme-main leading-relaxed font-serif whitespace-pre-line">
                                                 {block.content}
                                             </p>
                                         )
@@ -294,18 +294,18 @@ export const BookDetailUI = ({
 
                         {/* Block Controls */}
                         {isEditMode && (
-                            <div className="flex justify-center items-center gap-6 pt-12 border-t border-gray-50 group/controls">
+                            <div className="flex justify-center items-center gap-6 pt-12 border-t border-theme-base group/controls">
                                 <button 
                                     onClick={() => handleAddBlock('prose')}
-                                    className="flex items-center gap-2 px-6 py-3 bg-gray-50 text-gray-500 hover:bg-blue-50 hover:text-blue-600 rounded-2xl text-sm font-bold transition-all shadow-sm hover:shadow-md border border-gray-100"
+                                    className="flex items-center gap-2 px-6 py-3 bg-theme-sidebar text-theme-muted hover:bg-theme-primary/10 hover:text-theme-primary rounded-2xl text-sm font-bold transition-all shadow-sm hover:shadow-md border border-theme-base"
                                 >
                                     <AlignLeft size={16} />
                                     Add Paragraph
                                 </button>
-                                <div className="text-gray-100 font-light translate-y-[2px]">|</div>
+                                <div className="text-theme-base font-light translate-y-[2px]">|</div>
                                 <button 
                                     onClick={() => handleAddBlock('poem')}
-                                    className="flex items-center gap-2 px-6 py-3 bg-gray-50 text-gray-500 hover:bg-purple-50 hover:text-purple-600 rounded-2xl text-sm font-bold transition-all shadow-sm hover:shadow-md border border-gray-100"
+                                    className="flex items-center gap-2 px-6 py-3 bg-theme-sidebar text-theme-muted hover:bg-theme-primary/10 hover:text-theme-primary rounded-2xl text-sm font-bold transition-all shadow-sm hover:shadow-md border border-theme-base"
                                 >
                                     <Music size={16} />
                                     Add Poem Section

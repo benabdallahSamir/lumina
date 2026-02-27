@@ -91,7 +91,7 @@ export const CoursSection = ({ module, onUpdate, isEditMode }) => {
     return (
         <div className="space-y-6">
             <div className="flex justify-between items-center">
-                <h3 className="text-xl font-bold text-gray-800">Lectures & Chapters</h3>
+                <h3 className="text-xl font-bold text-theme-main">Lectures & Chapters</h3>
                 {isEditMode && (
                     <Button onClick={() => setShowChapterModal(true)} className="flex items-center gap-2">
                         <Plus size={18} /> Add Chapter
@@ -101,15 +101,15 @@ export const CoursSection = ({ module, onUpdate, isEditMode }) => {
 
             <div className="space-y-4">
                 {module.sections.cours.chapters?.map(chapter => (
-                    <div key={chapter.id} className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+                    <div key={chapter.id} className="bg-theme-sidebar rounded-xl border border-theme-base shadow-sm overflow-hidden">
                         <div 
-                            className="p-4 flex items-center justify-between cursor-pointer hover:bg-gray-50 transition-colors"
+                            className="p-4 flex items-center justify-between cursor-pointer hover:bg-theme-accent/50 transition-colors"
                             onClick={() => toggleChapter(chapter.id)}
                         >
                             <div className="flex items-center gap-3">
-                                {expandedChapters[chapter.id] ? <ChevronDown size={20} className="text-gray-400" /> : <ChevronRight size={20} className="text-gray-400" />}
-                                <h4 className="font-bold text-gray-800">{chapter.title}</h4>
-                                <span className="text-xs text-gray-400 bg-gray-100 px-2 py-1 rounded-full">
+                                {expandedChapters[chapter.id] ? <ChevronDown size={20} className="text-theme-muted" /> : <ChevronRight size={20} className="text-theme-muted" />}
+                                <h4 className="font-bold text-theme-main">{chapter.title}</h4>
+                                <span className="text-xs text-theme-muted bg-theme-accent px-2 py-1 rounded-full">
                                     {(chapter.documents || []).length} docs
                                 </span>
                             </div>
@@ -128,14 +128,14 @@ export const CoursSection = ({ module, onUpdate, isEditMode }) => {
                                     exit={{ height: 0 }}
                                     className="border-t border-gray-100"
                                 >
-                                    <div className="p-4 bg-gray-50/50">
+                                    <div className="p-4 bg-theme-accent/30">
                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
                                             {chapter.documents?.map(doc => (
-                                                <div key={doc.id} className="flex items-center gap-3 p-3 bg-white rounded-lg border border-gray-200 hover:border-blue-300 transition-colors group">
+                                                <div key={doc.id} className="flex items-center gap-3 p-3 bg-theme-sidebar rounded-lg border border-theme-base hover:border-theme-primary transition-colors group">
                                                     <div className="w-8 h-8 rounded bg-blue-50 flex items-center justify-center text-blue-500">
                                                         <FileText size={16} />
                                                     </div>
-                                                    <span className="text-sm font-medium text-gray-700 truncate flex-1">{doc.name}</span>
+                                                    <span className="text-sm font-medium text-theme-main truncate flex-1">{doc.name}</span>
                                                     <button className="text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity">
                                                         <LinkIcon size={16} />
                                                     </button>
@@ -143,10 +143,10 @@ export const CoursSection = ({ module, onUpdate, isEditMode }) => {
                                             ))}
                                         </div>
                                         
-                                        {isEditMode && (
-                                            <div className="flex gap-2">
-                                                <input 
-                                                    className="flex-1 text-sm px-3 py-2 rounded-lg border border-gray-200 outline-none focus:border-blue-400"
+                                            {isEditMode && (
+                                                <div className="flex gap-2">
+                                                    <input 
+                                                        className="flex-1 text-sm px-3 py-2 rounded-lg border border-theme-base bg-theme-sidebar text-theme-main outline-none focus:border-theme-primary"
                                                     placeholder="Add document name/url..."
                                                     onKeyDown={(e) => {
                                                         if (e.key === 'Enter') {
@@ -172,11 +172,11 @@ export const CoursSection = ({ module, onUpdate, isEditMode }) => {
                             initial={{ opacity: 0, scale: 0.95 }}
                             animate={{ opacity: 1, scale: 1 }}
                             exit={{ opacity: 0, scale: 0.95 }}
-                            className="bg-white rounded-2xl w-full max-w-sm p-6 shadow-xl"
+                            className="bg-theme-sidebar rounded-2xl w-full max-w-sm p-6 shadow-xl border border-theme-base"
                         >
-                            <h3 className="text-lg font-bold mb-4">New Chapter</h3>
+                            <h3 className="text-lg font-bold mb-4 text-theme-main">New Chapter</h3>
                             <input 
-                                className="w-full px-4 py-2 rounded-xl border border-gray-200 outline-none focus:ring-2 focus:ring-blue-500 mb-4"
+                                className="w-full px-4 py-2 rounded-xl border border-theme-base bg-theme-accent/50 text-theme-main outline-none focus:ring-2 focus:ring-theme-primary mb-4"
                                 placeholder="Chapter Title"
                                 value={newChapter.title}
                                 onChange={e => setNewChapter({ title: e.target.value })}

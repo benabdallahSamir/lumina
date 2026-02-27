@@ -23,18 +23,18 @@ export const Login = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-theme-main flex items-center justify-center p-4">
       <motion.div 
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-white p-8 rounded-2xl shadow-xl w-full max-w-md"
+        className="bg-theme-sidebar p-8 rounded-2xl shadow-xl w-full max-w-md border border-theme-base"
       >
         <div className="flex flex-col items-center mb-8">
-          <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mb-4">
-            <Lock className="text-blue-600" size={24} />
+          <div className="w-12 h-12 bg-theme-primary/10 rounded-full flex items-center justify-center mb-4">
+            <Lock className="text-theme-primary" size={24} />
           </div>
-          <h2 className="text-2xl font-bold text-gray-800">Welcome Back</h2>
-          <p className="text-gray-500">Enter your password to access your Lumina dashboard</p>
+          <h2 className="text-2xl font-bold text-theme-main">Welcome Back</h2>
+          <p className="text-theme-muted">Enter your password to access your Lumina dashboard</p>
         </div>
 
         <form onSubmit={handleLogin} className="space-y-6">
@@ -44,7 +44,7 @@ export const Login = () => {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Password"
-              className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all outline-none"
+              className="w-full px-4 py-3 rounded-lg border border-theme-base bg-theme-main text-theme-main focus:ring-2 focus:ring-theme-primary focus:border-theme-primary transition-all outline-none"
               autoFocus
             />
             {error && <p className="text-red-500 text-sm mt-2">{error}</p>}

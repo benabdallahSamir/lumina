@@ -72,7 +72,7 @@
         "portable",
         "nsis"
       ],
-      "icon": "build/icon.ico"
+      "icon": "public/logo.png"
     },
     "portable": {
       "artifactName": "$$   {productName}-   $${version}.exe"

@@ -114,10 +114,10 @@ export const DiariesList = () => {
         <div className="h-[calc(100vh-120px)] flex flex-col">
             <header className="flex justify-between items-center mb-6">
                 <div>
-                    <h1 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 to-gray-600">
+                    <h1 className="text-3xl font-bold text-theme-main">
                         My Journey
                     </h1>
-                    <p className="text-gray-500">Capture your moments and thoughts</p>
+                    <p className="text-theme-muted">Capture your moments and thoughts</p>
                 </div>
             </header>
 
@@ -130,25 +130,25 @@ export const DiariesList = () => {
                         entryDates={entryDates}
                     />
                     
-                    <div className="mt-6 bg-blue-50/50 rounded-2xl p-4 border border-blue-100">
-                        <div className="flex items-center gap-2 text-blue-700 font-semibold mb-1">
+                    <div className="mt-6 bg-theme-accent/50 rounded-2xl p-4 border border-theme-base">
+                        <div className="flex items-center gap-2 text-theme-primary font-semibold mb-1">
                             <CalendarIcon size={16} />
                             <span>Stats</span>
                         </div>
-                        <p className="text-sm text-blue-600">
+                        <p className="text-sm text-theme-muted">
                             Total entries: <span className="font-bold">{diaries.length}</span>
                         </p>
                     </div>
                 </div>
 
                 {/* Right: Entry Detail Section */}
-                <div className="flex-1 bg-white rounded-3xl shadow-xl shadow-gray-100 border border-gray-100 flex flex-col overflow-hidden relative">
-                    <div className="p-6 border-b border-gray-50 flex justify-between items-center bg-gray-50/30">
+                <div className="flex-1 bg-theme-sidebar/50 backdrop-blur-md rounded-3xl shadow-xl border border-theme-base flex flex-col overflow-hidden relative">
+                    <div className="p-6 border-b border-theme-base flex justify-between items-center bg-theme-sidebar/30">
                         <div>
-                            <h2 className="text-xl font-bold text-gray-800">
+                            <h2 className="text-xl font-bold text-theme-main">
                                 {new Date(selectedDate).toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
                             </h2>
-                            <p className="text-sm text-gray-500">
+                            <p className="text-sm text-theme-muted">
                                 {selectedEntry ? "Reviewing your thoughts" : "A blank page awaits"}
                             </p>
                         </div>
@@ -157,7 +157,7 @@ export const DiariesList = () => {
                                 <>
                                     <button 
                                         onClick={() => setIsEditing(true)}
-                                        className="p-2 hover:bg-white hover:shadow-md rounded-xl transition-all text-gray-600"
+                                        className="p-2 hover:bg-theme-sidebar hover:shadow-md rounded-xl transition-all text-theme-muted hover:text-theme-primary"
                                         title="Edit Entry"
                                     >
                                         <Edit3 size={20} />
@@ -186,14 +186,14 @@ export const DiariesList = () => {
                                 >
                                     <textarea
                                         autoFocus
-                                        className="w-full flex-1 p-0 bg-transparent border-none outline-none resize-none text-xl text-gray-700 leading-relaxed placeholder:text-gray-300 font-serif"
+                                        className="w-full flex-1 p-0 bg-transparent border-none outline-none resize-none text-xl text-theme-main leading-relaxed placeholder:text-theme-muted/50 font-serif"
                                         placeholder="Dear Diary, today I..."
                                         value={editContent}
                                         onChange={e => setEditContent(e.target.value)}
                                     />
                                     
-                                    <div className="mt-8 pt-6 border-t border-gray-100">
-                                        <h3 className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4">Connect Poems</h3>
+                                    <div className="mt-8 pt-6 border-t border-theme-base">
+                                        <h3 className="text-xs font-bold text-theme-muted uppercase tracking-widest mb-4">Connect Poems</h3>
                                         <div className="flex flex-wrap gap-2">
                                             {poems.map(poem => (
                                                 <button 
@@ -231,7 +231,7 @@ export const DiariesList = () => {
                                 >
                                     {selectedEntry ? (
                                         <>
-                                            <p className="text-xl text-gray-700 leading-relaxed whitespace-pre-line font-serif">
+                                            <p className="text-xl text-theme-main leading-relaxed whitespace-pre-line font-serif">
                                                 {selectedEntry.content}
                                             </p>
                                             

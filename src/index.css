@@ -1,5 +1,55 @@
 @import "tailwindcss";
 
+:root {
+  --primary: 37, 99, 235; /* blue-600 */
+  --sidebar-bg: 255, 255, 255;
+  --main-bg: 248, 250, 252; /* slate-50 */
+  --text-main: 30, 41, 59; /* slate-800 */
+  --text-muted: 100, 116, 139; /* slate-500 */
+  --accent: 219, 234, 254; /* blue-100 */
+  --border-color: 226, 232, 240; /* slate-200 */
+}
+
+[data-theme='dark'] {
+  --primary: 59, 130, 246; /* blue-500 */
+  --sidebar-bg: 15, 23, 42; /* slate-900 */
+  --main-bg: 2, 6, 23; /* slate-950 */
+  --text-main: 241, 245, 249; /* slate-100 */
+  --text-muted: 148, 163, 184; /* slate-400 */
+  --accent: 30, 41, 59; 
+  --border-color: 30, 41, 59;
+}
+
+[data-theme='lavender'] {
+  --primary: 139, 92, 246; /* violet-500 */
+  --sidebar-bg: 250, 245, 255; /* fuchsia-50 */
+  --main-bg: 255, 255, 255;
+  --text-main: 76, 29, 149; /* violet-900 */
+  --text-muted: 139, 92, 246;
+  --accent: 245, 235, 255;
+  --border-color: 235, 215, 255;
+}
+
+[data-theme='ocean'] {
+  --primary: 14, 116, 144; /* cyan-700 */
+  --sidebar-bg: 236, 254, 255; /* cyan-50 */
+  --main-bg: 255, 255, 255;
+  --text-main: 21, 94, 117; /* cyan-900 */
+  --text-muted: 8, 145, 178;
+  --accent: 207, 250, 254;
+  --border-color: 165, 243, 252;
+}
+
+.bg-theme-main { background-color: rgb(var(--main-bg)); }
+.bg-theme-sidebar { background-color: rgb(var(--sidebar-bg)); }
+.text-theme-main { color: rgb(var(--text-main)); }
+.text-theme-muted { color: rgb(var(--text-muted)); }
+.text-theme-primary { color: rgb(var(--primary)); }
+.bg-theme-primary { background-color: rgb(var(--primary)); }
+.bg-theme-accent { background-color: rgb(var(--accent)); }
+.border-theme-base { border-color: rgb(var(--border-color)); }
+
+
 @layer base {
   .custom-scrollbar::-webkit-scrollbar {
     width: 6px;

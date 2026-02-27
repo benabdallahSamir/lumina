@@ -146,8 +146,8 @@ export const PoemsList = () => {
     <div>
       <header className="flex justify-between items-center mb-8">
         <div>
-          <h1 className="text-3xl font-bold text-gray-800 mb-2">Poems</h1>
-          <p className="text-gray-500">Express your soul</p>
+          <h1 className="text-3xl font-bold text-theme-main mb-2">Poems</h1>
+          <p className="text-theme-muted">Express your soul</p>
         </div>
         <Button onClick={() => openEditor()} className="flex items-center gap-2">
           <Plus size={20} /> New Poem
@@ -155,38 +155,38 @@ export const PoemsList = () => {
       </header>
 
       {/* Filters */}
-      <div className="flex flex-wrap gap-4 mb-8 bg-white p-4 rounded-2xl shadow-sm border border-gray-100">
+      <div className="flex flex-wrap gap-4 mb-8 bg-theme-sidebar p-4 rounded-2xl shadow-sm border border-theme-base">
         <div className="flex-1 min-w-[200px]">
-          <label className="block text-xs font-semibold text-gray-400 uppercase mb-1 ml-1">Type</label>
+          <label className="block text-xs font-semibold text-theme-muted uppercase mb-1 ml-1">Type</label>
           <select 
-            className="w-full p-2 bg-gray-50 border border-gray-100 rounded-lg outline-none focus:ring-2 focus:ring-blue-500/20"
+            className="w-full p-2 bg-theme-accent/50 border border-theme-base rounded-lg outline-none focus:ring-2 focus:ring-theme-primary/20 text-theme-main"
             value={filters.type}
             onChange={e => setFilters({...filters, type: e.target.value})}
           >
-            <option value="">All Types</option>
-            {uniqueTypes.map(t => <option key={t} value={t}>{t}</option>)}
+            <option value="" className="bg-theme-sidebar text-theme-main">All Types</option>
+            {uniqueTypes.map(t => <option key={t} value={t} className="bg-theme-sidebar text-theme-main">{t}</option>)}
           </select>
         </div>
         <div className="flex-1 min-w-[200px]">
-          <label className="block text-xs font-semibold text-gray-400 uppercase mb-1 ml-1">Meter (بحر)</label>
+          <label className="block text-xs font-semibold text-theme-muted uppercase mb-1 ml-1">Meter (بحر)</label>
           <select 
-            className="w-full p-2 bg-gray-50 border border-gray-100 rounded-lg outline-none focus:ring-2 focus:ring-blue-500/20"
+            className="w-full p-2 bg-theme-accent/50 border border-theme-base rounded-lg outline-none focus:ring-2 focus:ring-theme-primary/20 text-theme-main"
             value={filters.meter}
             onChange={e => setFilters({...filters, meter: e.target.value})}
           >
-            <option value="">All Meters</option>
-            {uniqueMeters.map(m => <option key={m} value={m}>{m}</option>)}
+            <option value="" className="bg-theme-sidebar text-theme-main">All Meters</option>
+            {uniqueMeters.map(m => <option key={m} value={m} className="bg-theme-sidebar text-theme-main">{m}</option>)}
           </select>
         </div>
         <div className="flex-1 min-w-[200px]">
-          <label className="block text-xs font-semibold text-gray-400 uppercase mb-1 ml-1">Category</label>
+          <label className="block text-xs font-semibold text-theme-muted uppercase mb-1 ml-1">Category</label>
           <select 
-            className="w-full p-2 bg-gray-50 border border-gray-100 rounded-lg outline-none focus:ring-2 focus:ring-blue-500/20"
+            className="w-full p-2 bg-theme-accent/50 border border-theme-base rounded-lg outline-none focus:ring-2 focus:ring-theme-primary/20 text-theme-main"
             value={filters.category}
             onChange={e => setFilters({...filters, category: e.target.value})}
           >
-            <option value="">All Categories</option>
-            {uniqueCategories.map(c => <option key={c} value={c}>{c}</option>)}
+            <option value="" className="bg-theme-sidebar text-theme-main">All Categories</option>
+            {uniqueCategories.map(c => <option key={c} value={c} className="bg-theme-sidebar text-theme-main">{c}</option>)}
           </select>
         </div>
         {(filters.type || filters.meter || filters.category) && (
@@ -211,38 +211,38 @@ export const PoemsList = () => {
               initial={{ scale: 0.95 }} 
               animate={{ scale: 1 }} 
               exit={{ scale: 0.95 }}
-              className="bg-white rounded-2xl w-full max-w-3xl p-6 shadow-xl max-h-[90vh] overflow-y-auto"
+              className="bg-theme-sidebar rounded-2xl w-full max-w-3xl p-6 shadow-xl max-h-[90vh] overflow-y-auto border border-theme-base"
             >
               <div className="flex justify-between items-center mb-4">
-                <h2 className="text-xl font-bold">{currentPoem.id ? "Edit Poem" : "Write a Poem"}</h2>
-                <div className="flex bg-gray-100 p-1 rounded-xl">
+                <h2 className="text-xl font-bold text-theme-main">{currentPoem.id ? "Edit Poem" : "Write a Poem"}</h2>
+                <div className="flex bg-theme-accent/50 p-1 rounded-xl">
                   <button 
                     onClick={() => setActiveTab("editor")}
-                    className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${activeTab === "editor" ? "bg-white shadow-sm text-blue-600" : "text-gray-500 hover:text-gray-700"}`}
+                    className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${activeTab === "editor" ? "bg-theme-sidebar shadow-sm text-theme-primary" : "text-theme-muted hover:text-theme-main"}`}
                   >
                     <Edit3 size={14} /> Editor
                   </button>
                   <button 
                     onClick={() => setActiveTab("preview")}
-                    className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${activeTab === "preview" ? "bg-white shadow-sm text-blue-600" : "text-gray-500 hover:text-gray-700"}`}
+                    className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${activeTab === "preview" ? "bg-theme-sidebar shadow-sm text-theme-primary" : "text-theme-muted hover:text-theme-main"}`}
                   >
                     <AlignCenter size={14} /> Preview
                   </button>
                 </div>
               </div>
               <input 
-                className="w-full text-xl font-bold mb-4 p-2 border-b border-gray-200 outline-none" 
+                className="w-full text-xl font-bold mb-4 p-2 bg-transparent border-b border-theme-base outline-none text-theme-main" 
                 placeholder="Title..."
                 value={currentPoem.title}
                 onChange={e => setCurrentPoem({...currentPoem, title: e.target.value})}
               />
 
-              <div className="flex flex-wrap items-center gap-6 mb-6 bg-gray-50/50 p-4 rounded-2xl border border-gray-100">
+              <div className="flex flex-wrap items-center gap-6 mb-6 bg-theme-accent/30 p-4 rounded-2xl border border-theme-base">
                 <div className="flex-1 min-w-[150px]">
-                  <label className="block text-[10px] font-bold text-gray-400 uppercase mb-1 ml-1 tracking-wider text-left">Type</label>
+                  <label className="block text-[10px] font-bold text-theme-muted uppercase mb-1 ml-1 tracking-wider text-left">Type</label>
                   <input 
                     list="poem-types"
-                    className="w-full p-2 bg-white border border-gray-100 rounded-xl outline-none focus:ring-2 focus:ring-blue-500/20 text-sm"
+                    className="w-full p-2 bg-theme-sidebar border border-theme-base rounded-xl outline-none focus:ring-2 focus:ring-theme-primary/20 text-sm text-theme-main"
                     placeholder="e.g. Vertical"
                     value={currentPoem.type}
                     onChange={e => setCurrentPoem({...currentPoem, type: e.target.value})}
@@ -252,10 +252,10 @@ export const PoemsList = () => {
                   </datalist>
                 </div>
                 <div className="flex-1 min-w-[150px]">
-                  <label className="block text-[10px] font-bold text-gray-400 uppercase mb-1 ml-1 tracking-wider text-left">Meter (بحر)</label>
+                  <label className="block text-[10px] font-bold text-theme-muted uppercase mb-1 ml-1 tracking-wider text-left">Meter (بحر)</label>
                   <input 
                     list="poem-meters"
-                    className="w-full p-2 bg-white border border-gray-100 rounded-xl outline-none focus:ring-2 focus:ring-blue-500/20 text-sm"
+                    className="w-full p-2 bg-theme-sidebar border border-theme-base rounded-xl outline-none focus:ring-2 focus:ring-theme-primary/20 text-sm text-theme-main"
                     placeholder="e.g. Al-Tawil"
                     value={currentPoem.meter}
                     onChange={e => setCurrentPoem({...currentPoem, meter: e.target.value})}
@@ -265,10 +265,10 @@ export const PoemsList = () => {
                   </datalist>
                 </div>
                 <div className="flex-1 min-w-[150px]">
-                  <label className="block text-[10px] font-bold text-gray-400 uppercase mb-1 ml-1 tracking-wider text-left">Category</label>
+                  <label className="block text-[10px] font-bold text-theme-muted uppercase mb-1 ml-1 tracking-wider text-left">Category</label>
                   <input 
                     list="poem-categories"
-                    className="w-full p-2 bg-white border border-gray-100 rounded-xl outline-none focus:ring-2 focus:ring-blue-500/20 text-sm"
+                    className="w-full p-2 bg-theme-sidebar border border-theme-base rounded-xl outline-none focus:ring-2 focus:ring-theme-primary/20 text-sm text-theme-main"
                     placeholder="e.g. Love"
                     value={currentPoem.category}
                     onChange={e => setCurrentPoem({...currentPoem, category: e.target.value})}
@@ -279,17 +279,17 @@ export const PoemsList = () => {
                 </div>
                 <div className="flex-[0.5] min-w-[120px]">
                   <div className="flex items-center justify-between mb-1 ml-1">
-                    <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider text-left">Size</label>
-                    <span className="text-[10px] font-bold text-blue-500">{currentPoem.fontSize}px</span>
+                    <label className="block text-[10px] font-bold text-theme-muted uppercase tracking-wider text-left">Size</label>
+                    <span className="text-[10px] font-bold text-theme-primary">{currentPoem.fontSize}px</span>
                   </div>
-                  <div className="flex items-center gap-2 bg-white p-2 rounded-xl border border-gray-100">
-                    <Type size={14} className="text-gray-400" />
+                  <div className="flex items-center gap-2 bg-theme-sidebar p-2 rounded-xl border border-theme-base">
+                    <Type size={14} className="text-theme-muted" />
                     <input 
                       type="range"
                       min="12"
                       max="48"
                       step="2"
-                      className="w-full h-1.5 bg-gray-100 rounded-lg appearance-none cursor-pointer accent-blue-500"
+                      className="w-full h-1.5 bg-theme-accent rounded-lg appearance-none cursor-pointer accent-theme-primary"
                       value={currentPoem.fontSize}
                       onChange={e => setCurrentPoem({...currentPoem, fontSize: parseInt(e.target.value)})}
                     />
@@ -327,7 +327,7 @@ export const PoemsList = () => {
                           <div className="flex flex-col items-center">
                             <button 
                               onClick={() => removeVerse(index)}
-                              className="p-2 text-gray-400 hover:text-red-500 transition-colors"
+                              className="p-2 text-theme-muted hover:text-red-500 transition-colors"
                               title="Remove Verse"
                             >
                               <Trash2 size={16} />
@@ -336,10 +336,10 @@ export const PoemsList = () => {
                         </div>
                         {index < currentPoem.verses.length - 1 && (
                           <div className="relative h-4 flex items-center justify-center group/insert">
-                            <div className="absolute inset-x-0 h-px bg-gray-100 opacity-0 group-hover/insert:opacity-100 transition-opacity"></div>
+                            <div className="absolute inset-x-0 h-px bg-theme-base opacity-0 group-hover/insert:opacity-100 transition-opacity"></div>
                             <button 
                               onClick={() => insertVerse(index)}
-                              className="relative z-10 p-1 bg-white border border-gray-100 rounded-full text-gray-400 hover:text-blue-500 hover:border-blue-200 opacity-0 group-hover/insert:opacity-100 transition-all scale-75 hover:scale-100"
+                              className="relative z-10 p-1 bg-theme-sidebar border border-theme-base rounded-full text-theme-muted hover:text-theme-primary hover:border-theme-primary/30 opacity-0 group-hover/insert:opacity-100 transition-all scale-75 hover:scale-100"
                               title="Insert Verse"
                             >
                               <Plus size={12} />
@@ -359,7 +359,7 @@ export const PoemsList = () => {
                 </div>
               ) : (
                 <div 
-                  className="w-full h-64 p-4 border border-gray-100 rounded-2xl bg-gray-50/50 overflow-y-auto font-serif leading-loose text-center"
+                  className="w-full h-64 p-4 border border-theme-base rounded-2xl bg-theme-accent/30 overflow-y-auto font-serif leading-loose text-center text-theme-main"
                   style={{ fontSize: `${currentPoem.fontSize}px` }}
                   dir="rtl"
                 >
@@ -371,7 +371,7 @@ export const PoemsList = () => {
                       </div>
                     ))
                   ) : (
-                    <div className="text-gray-300 italic flex items-center justify-center h-full">
+                    <div className="text-theme-muted italic flex items-center justify-center h-full">
                       Start writing in the editor to see the preview here...
                     </div>
                   )}
@@ -396,18 +396,18 @@ export const PoemsList = () => {
             layout
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow group relative flex flex-col h-full"
+            className="bg-theme-sidebar p-6 rounded-2xl shadow-sm border border-theme-base hover:shadow-md transition-shadow group relative flex flex-col h-full"
           >
             <div className="mb-4">
-              <h3 className="text-xl font-bold text-gray-800 mb-2">{poem.title}</h3>
+              <h3 className="text-xl font-bold text-theme-main mb-2">{poem.title}</h3>
               <div className="flex flex-wrap gap-2 items-center">
                 {poem.type && (
-                  <span className="px-2 py-0.5 bg-blue-50 text-blue-600 text-[10px] font-bold rounded-full uppercase">
+                  <span className="px-2 py-0.5 bg-theme-primary/10 text-theme-primary text-[10px] font-bold rounded-full uppercase">
                     {poem.type}
                   </span>
                 )}
                 {poem.category && (
-                  <span className="px-2 py-0.5 bg-purple-50 text-purple-600 text-[10px] font-bold rounded-full uppercase">
+                  <span className="px-2 py-0.5 bg-purple-500/10 text-purple-600 text-[10px] font-bold rounded-full uppercase">
                     {poem.category}
                   </span>
                 )}
@@ -420,24 +420,24 @@ export const PoemsList = () => {
             </div>
 
             {poem.isVerseMode ? (
-              <div className="space-y-2 mb-4 font-serif text-gray-700 flex-grow overflow-hidden">
+              <div className="space-y-2 mb-4 font-serif text-theme-main flex-grow overflow-hidden">
                 {poem.verses?.slice(0, 4).map((verse, idx) => (
-                  <div key={idx} className="grid grid-cols-2 gap-4 text-sm border-b border-gray-50 pb-1 last:border-0 whitespace-pre-wrap" dir="rtl">
+                  <div key={idx} className="grid grid-cols-2 gap-4 text-sm border-b border-theme-base pb-1 last:border-0 whitespace-pre-wrap" dir="rtl">
                     <div className="text-right truncate">{verse.sadr}</div>
                     <div className="text-right truncate">{verse.ajuz}</div>
                   </div>
                 ))}
-                {poem.verses?.length > 4 && <div className="text-center text-xs text-gray-300 italic">... {poem.verses.length - 4} more verses</div>}
+                {poem.verses?.length > 4 && <div className="text-center text-xs text-theme-muted italic">... {poem.verses.length - 4} more verses</div>}
               </div>
             ) : (
-              <p className="text-gray-500 line-clamp-4 font-serif mb-4 whitespace-pre-wrap flex-grow" dir="rtl">
+              <p className="text-theme-muted line-clamp-4 font-serif mb-4 whitespace-pre-wrap flex-grow" dir="rtl">
                 {poem.content}
               </p>
             )}
-            <div className="flex justify-between items-center text-sm text-gray-400 mt-auto">
+            <div className="flex justify-between items-center text-sm text-theme-muted mt-auto">
                <span>{new Date(poem.createdAt).toLocaleDateString()}</span>
                <div className="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                 <button onClick={() => openEditor(poem)} className="p-2 hover:bg-blue-50 text-blue-500 rounded-full">
+                 <button onClick={() => openEditor(poem)} className="p-2 hover:bg-theme-accent text-theme-primary rounded-full">
                     <Edit3 size={18} />
                  </button>
                  <button onClick={() => handleDelete(poem.id)} className="p-2 hover:bg-red-50 text-red-500 rounded-full">
